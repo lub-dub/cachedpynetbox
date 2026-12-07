@@ -86,13 +86,8 @@ class SyncedNetbox(object):
                             action = self._snb.OBJECTCHANGE_ACTION_UPDATE
                         else:
                             change_data = change["postchange_data"]
-                        ct_dict = self._snb._cache[
-                                "extras.object_types:%d"
-                            % (change_data["termination_type"])
-                        ]
-                        termination_id_name = (
-                            ct_dict["app_label"] + "." + ct_dict["model"]
-                        )
+
+                        termination_id_name = change_data["termination_type"]
 
                         if ".".join(self._path).startswith(termination_id_name):
                             # We also must update the termination endpoint
