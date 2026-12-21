@@ -89,7 +89,7 @@ class SyncedNetbox(object):
 
                         termination_id_name = change_data["termination_type"]
 
-                        if ".".join(self._path).startswith(termination_id_name):
+                        if ".".join(self._path).startswith(str(termination_id_name)):
                             # We also must update the termination endpoint
                             oid = change_data["termination_id"]
                             logger.debug(
